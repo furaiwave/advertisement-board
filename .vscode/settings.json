@@ -1,0 +1,8 @@
+{
+  // Hide dependency folders in the explorer so errors inside third-party
+  // packages (e.g. node_modules/rxjs/tsconfig.json) don't paint folders red.
+  // TypeScript still resolves imports from node_modules normally.
+  "files.exclude": {
+    "**/node_modules": true
+  }
+}
