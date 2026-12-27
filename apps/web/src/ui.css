@@ -1,0 +1,367 @@
+/* ── Look ──────────────────────────────────────────────────────────────────────
+   Paper and ink: a white page, black type, hairline rules between rows. A pixel face for
+   the wordmark and big numbers, a plain grotesk for everything else. Links are written in
+   parentheses, the one main action is a black button with pink type, small colour tags carry
+   categories, and a pink band closes the page. In the middle hangs the one thing that is not
+   flat: a cork noticeboard in a wooden frame, with the ads pinned to it.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/silkscreen/700.css";
+@import "@fontsource-variable/inter";
+
+:root {
+  --ui-paper: #ffffff;
+  --ui-ink: #000000;
+  --ui-muted: #5e5e5e;
+  --ui-faint: #b4b4b4;
+  --ui-wash: #f4f4f4;
+  --ui-pink: #f3b0f1;
+  --ui-tag-pink: #de6fbd;
+  --ui-tag-blue: #2f6de6;
+  --ui-tag-green: #23a56f;
+  --ui-tag-violet: #a17ff2;
+  --ui-error: #d1202a;
+  --ui-font-sans: "Inter Variable", "Inter", system-ui, "Segoe UI", sans-serif;
+  --ui-font-pixel: "Silkscreen", ui-monospace, monospace;
+}
+
+@layer components {
+  .ui {
+    color-scheme: light;
+    font-family: var(--ui-font-sans);
+    font-size: 13px;
+    line-height: 1.38;
+    letter-spacing: -0.006em;
+    color: var(--ui-ink);
+    background: var(--ui-paper);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  .ui :focus-visible {
+    outline: 2px solid var(--ui-tag-blue);
+    outline-offset: 2px;
+  }
+  .ui ::selection {
+    background: var(--ui-pink);
+    color: var(--ui-ink);
+  }
+
+  /* The pixel face: wordmark, big numbers, Latin labels only (it has no Cyrillic). */
+  .ui-pixel {
+    font-family: var(--ui-font-pixel);
+    letter-spacing: 0;
+    font-feature-settings: normal;
+  }
+  .ui-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* (Link): plain text in parentheses. Pressed or selected ones turn into a black chip. */
+  .ui-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 1px;
+    color: var(--ui-ink);
+    background: none;
+    border: 0;
+    font: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ui-link::before {
+    content: "(";
+  }
+  .ui-link::after {
+    content: ")";
+  }
+  .ui-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ui-link[aria-pressed="true"],
+  .ui-link[aria-selected="true"] {
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+    padding: 2px 5px;
+    text-decoration: none;
+  }
+  .ui-link:disabled {
+    color: var(--ui-faint);
+    cursor: default;
+    text-decoration: none;
+  }
+
+  /* Buttons: a black outline; the main action is solid black with pink type. */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ui-ink);
+    background: var(--ui-paper);
+    border: 1px solid var(--ui-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .ui-btn:hover:not(:disabled) {
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+  }
+  .ui-btn[aria-pressed="true"] {
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+  }
+  .ui-btn:disabled {
+    color: var(--ui-faint);
+    border-color: var(--ui-faint);
+    cursor: default;
+  }
+  .ui-btn-primary {
+    background: var(--ui-ink);
+    color: var(--ui-pink);
+    font-weight: 600;
+  }
+  .ui-btn-primary:hover:not(:disabled) {
+    background: var(--ui-pink);
+    color: var(--ui-ink);
+  }
+  .ui-btn-primary:disabled {
+    background: var(--ui-faint);
+    color: var(--ui-paper);
+  }
+  /* Small square keys: the A–Z filter, the × in a field. */
+  .ui-btn-sq {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0 4px;
+  }
+
+  .ui-field {
+    width: 100%;
+    min-height: 32px;
+    padding: 5px 8px;
+    font: inherit;
+    color: var(--ui-ink);
+    background: var(--ui-paper);
+    border: 1px solid var(--ui-ink);
+    border-radius: 0;
+  }
+  .ui-field::placeholder {
+    color: var(--ui-faint);
+  }
+  .ui-field[aria-invalid="true"] {
+    border-color: var(--ui-error);
+    box-shadow: inset 0 0 0 1px var(--ui-error);
+  }
+  .ui-field[readonly] {
+    background: var(--ui-wash);
+  }
+  select.ui-field {
+    width: auto;
+    padding-right: 24px;
+  }
+
+  /* A framed area: previews, scrolling lists. */
+  .ui-box {
+    background: var(--ui-paper);
+    border: 1px solid var(--ui-ink);
+  }
+
+  /* Floating panels over the board: paper with a black frame, nothing else. */
+  .ui-panel {
+    background: var(--ui-paper);
+    border: 1px solid var(--ui-ink);
+  }
+  .ui-panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--ui-ink);
+  }
+  .ui-panel-title {
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* Rows separated by hairlines, like a printed programme. */
+  .ui-rows > * + * {
+    border-top: 1px solid var(--ui-ink);
+  }
+  .ui-label {
+    color: var(--ui-muted);
+  }
+
+  /* Small colour tags. */
+  .ui-tag {
+    display: inline-block;
+    padding: 0 5px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 17px;
+    white-space: nowrap;
+    color: var(--ui-ink);
+    background: var(--ui-wash);
+  }
+  .ui-tag[data-tone="pink"] {
+    background: var(--ui-tag-pink);
+  }
+  .ui-tag[data-tone="blue"] {
+    background: var(--ui-tag-blue);
+    color: var(--ui-paper);
+  }
+  .ui-tag[data-tone="green"] {
+    background: var(--ui-tag-green);
+  }
+  .ui-tag[data-tone="violet"] {
+    background: var(--ui-tag-violet);
+    color: var(--ui-paper);
+  }
+  .ui-tag[data-tone="ink"] {
+    background: var(--ui-ink);
+    color: var(--ui-pink);
+  }
+  .ui-tag[data-tone="error"] {
+    background: var(--ui-error);
+    color: var(--ui-paper);
+  }
+
+  .ui-error {
+    color: var(--ui-error);
+    font-weight: 500;
+  }
+
+  /* Tables: hairline rows, quiet headers. */
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ui-table th {
+    padding: 0 8px 8px;
+    text-align: left;
+    font-weight: 400;
+    color: var(--ui-muted);
+    white-space: nowrap;
+  }
+  .ui-table td {
+    padding: 10px 8px;
+    border-top: 1px solid var(--ui-ink);
+    vertical-align: middle;
+  }
+  .ui-table tr[data-flag="refund"] td {
+    background: #ffe6e7;
+  }
+
+  /* Search results. */
+  .ui-list {
+    background: var(--ui-paper);
+    border: 1px solid var(--ui-ink);
+  }
+  .ui-list > li + li {
+    border-top: 1px solid var(--ui-ink);
+  }
+  .ui-list-item {
+    display: grid;
+    width: 100%;
+    gap: 1px;
+    padding: 7px 9px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ui-list-item:hover,
+  .ui-list-item:focus-visible {
+    background: var(--ui-pink);
+  }
+
+  /* The pink band that closes the page. */
+  .ui-band {
+    background: var(--ui-pink);
+  }
+
+  /* ── The noticeboard ──────────────────────────────────────────────────────
+     The cork is drawn on the canvas (lib/cork.ts). Around it a wooden frame whose four sides
+     catch the light differently and meet in mitred corners; it throws a shadow on the cork. */
+  .board-frame {
+    --wood: 14px;
+    border: var(--wood) solid;
+    border-color: #c08a52 #96643a #7f5230 #ab7846;
+    background: #c99c66;
+    box-shadow: inset 0 0 0 1px #5d3a1e;
+  }
+  .board-inside {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .board-inside::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(60 32 10 / 0.7),
+      inset 4px 7px 12px rgb(48 24 4 / 0.5),
+      inset -1px -1px 5px rgb(48 24 4 / 0.3);
+  }
+  @media (max-width: 640px) {
+    .board-frame {
+      --wood: 8px;
+    }
+  }
+
+  /* Paper on the cork: panels and notes lie on it with a shadow instead of a black frame. */
+  .ui-pinned,
+  .board-note,
+  .board-card {
+    border: 0;
+    box-shadow: 1px 2px 3px rgb(48 24 4 / 0.35), 4px 9px 18px rgb(48 24 4 / 0.35);
+  }
+  .ui-pinned {
+    position: relative;
+  }
+  /* Its pin, half over the top edge. */
+  .ui-pinned::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 36% 32%, rgb(255 255 255 / 0.9) 0 6%, transparent 26%),
+      radial-gradient(circle at 46% 46%, transparent 0 54%, rgb(0 0 0 / 0.28) 60%, transparent 66%),
+      var(--ui-pin, #d7263d);
+    box-shadow: 2px 4px 4px rgb(48 24 4 / 0.5);
+  }
+  .board-note {
+    background: var(--ui-paper);
+  }
+
+  /* The hover card over a logo on the board. */
+  .board-card {
+    z-index: 30;
+    display: grid;
+    gap: 2px;
+    padding: 7px 9px 8px;
+    font-size: 13px;
+    line-height: 1.3;
+    background: var(--ui-paper);
+  }
+}

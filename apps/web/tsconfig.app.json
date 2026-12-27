@@ -24,6 +24,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@packages/shared": [
+        "../../packages/shared/index.ts"
       ]
     }
   },
